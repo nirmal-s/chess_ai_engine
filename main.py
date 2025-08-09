@@ -22,7 +22,7 @@ def main():
                        help="Type of AI opponent")
     parser.add_argument("--model-path", type=str, default="ai/models/chess_transformer.pth",
                        help="Path to transformer model file")
-    parser.add_argument("--data-path", type=str, default="data/lichess_elite_2020-06.pgn",
+    parser.add_argument("--data-path", type=str, default="data/games.pgn",
                        help="Path to PGN training data")
     parser.add_argument("--epochs", type=int, default=10,
                        help="Number of training epochs")
