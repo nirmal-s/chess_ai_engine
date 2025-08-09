@@ -24,9 +24,9 @@ def main():
                        help="Path to transformer model file")
     parser.add_argument("--data-path", type=str, default="data/games.pgn",
                        help="Path to PGN training data")
-    parser.add_argument("--epochs", type=int, default=10,
+    parser.add_argument("--epochs", type=int, default=None,
                        help="Number of training epochs")
-    parser.add_argument("--batch-size", type=int, default=32,
+    parser.add_argument("--batch-size", type=int, default=None,
                        help="Training batch size")
     parser.add_argument("--gui", action="store_true", default=True,
                        help="Use graphical interface")
@@ -42,11 +42,18 @@ def main():
     
     if args.mode == "train":
         print("Starting training mode...")
+        # Use config values if CLI args are not provided
+        epochs = args.epochs if args.epochs is not None else config.get("epochs", 10)
+        batch_size = args.batch_size if args.batch_size is not None else config.get("batch_size", 32)
+        learning_rate = config.get("learning_rate", 1e-4)
+        weight_decay = config.get("weight_decay", 0.01)
         train_transformer_model(
             data_path=args.data_path,
             model_save_path=args.model_path,
-            epochs=args.epochs,
-            batch_size=args.batch_size
+            epochs=epochs,
+            batch_size=batch_size,
+            learning_rate=learning_rate,
+            weight_decay=weight_decay
         )
         
     elif args.mode == "play":

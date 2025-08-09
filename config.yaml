@@ -1,0 +1,7 @@
+
+# Chess AI Engine Configuration
+batch_size: 32
+learning_rate: 0.0001
+weight_decay: 0.01
+epochs: 10
+data_path: data/games.pgn

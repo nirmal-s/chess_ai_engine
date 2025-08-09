@@ -206,7 +206,7 @@ class ChessTransformerAI:
             _, position_value = self.model(position)
             return position_value.item()
 
-def train_transformer_model(data_path: str, model_save_path: str, epochs: int = 10, batch_size: int = 32):
+def train_transformer_model(data_path: str, model_save_path: str, epochs: int = 10, batch_size: int = 32, learning_rate: float = 1e-4, weight_decay: float = 0.01):
     """Train the transformer model"""
     print("Starting transformer training...")
     
@@ -231,12 +231,12 @@ def train_transformer_model(data_path: str, model_save_path: str, epochs: int = 
     model.to(device)
     
     # Training setup
-    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=0.01)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
     move_criterion = nn.CrossEntropyLoss()
     value_criterion = nn.MSELoss()
     
     best_val_loss = float('inf')
-    
+
     for epoch in range(epochs):
         # Training phase
         model.train()

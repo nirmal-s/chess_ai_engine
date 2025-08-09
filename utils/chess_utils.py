@@ -18,27 +18,21 @@ def setup_logging(log_level=logging.INFO):
         ]
     )
 
-def load_config(config_path: str = "config.json") -> Dict[str, Any]:
-    """Load configuration from JSON file"""
+import yaml
+
+def load_config(config_path: str = "config.yaml") -> dict:
+    """Load configuration from YAML file"""
     default_config = {
-        "model": {
-            "d_model": 512,
-            "nhead": 8,
-            "num_layers": 6,
-            "vocab_size": 13,
-            "max_moves": 4096
-        },
-        "training": {
-            "batch_size": 32,
-            "learning_rate": 1e-4,
-            "epochs": 10,
-            "weight_decay": 0.01
-        },
-        "gui": {
-            "screen_size": 800,
-            "piece_style": "classic"
-        },
-        "stockfish": {
+        "batch_size": 32,
+        "learning_rate": 1e-4,
+        "epochs": 10,
+        "weight_decay": 0.01
+    }
+    if os.path.exists(config_path):
+        with open(config_path, 'r') as f:
+            config = yaml.safe_load(f)
+            default_config.update(config)
+    return default_config
             "skill_level": 20,
             "depth": 15,
             "time_limit": 1.0
